@@ -2,16 +2,16 @@
 Final class for creating objects to represent Centrifugal Pump.
         
 ## PARAMETERS:
-tag:
-    Required: No
-    Type: str
-    Acceptable values: Any string type
-    Default value: None
-    Description: Equipment tag the user wants to provide. If not provided, then tag is automatically generated
+### tag:
+Required: No
+Type: str
+Acceptable values: Any string type
+Default value: None
+Description: Equipment tag the user wants to provide. If not provided, then tag is automatically generated
             
-efficiency:
-     Required: No
-     Type: int or float (recommended)
+### efficiency:
+Required: No
+Type: int or float (recommended)
      Acceptable values: Non-negative integer [0-100]
      Default value: based on unit    
      Description: Efficiency of the equipment.
