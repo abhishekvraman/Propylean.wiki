@@ -1,4 +1,4 @@
-# Getting started with Propylean
+
 ## Installation
 To install Propylean run the following command:
 ```
