@@ -6,7 +6,23 @@ pip install propylean
 ```
 ## Start importing Propylean supported objects and start analyzing
 You can import each object independently and start your analysis using input and output attributes if the object.
+For example, if you wish to analyze AirCooler, import propylean classes like below:
+```
+# Import required modules.
+from propylean.exchanger import AirCooler
+from propylean import properties as prop
+import pandas as pd
 
+# Import your data.
+df = pd.read_csv('Cooler_1_plant_data.csv')
+
+# Create AirCooler object.
+ac_1 = AirCooler(tag="Cooler_1", temperature_decrease=(50,"C"))
+ac_1.pressure_drop = prop.Pressure(1, "bar") # or use tuple(10, "bar")
+ac_1.inlet_temperature.df = df["inlet_temperature"]
+ac_1.outlet_temperature.df = df["outlet_temperature"] 
+
+```
 Supported objects that can be imported:
 * equipments.rotary
     1. CentrifugalPump
@@ -14,6 +30,9 @@ Supported objects that can be imported:
     3. CentrifugalCompressor
 * equipments.static
     1. PipeSegment
+* equipments.exchangers
+    1. AirCooler
+    2. ElectricHeater
 * instruments
     1. ControlValve
     2. FlowMeter
