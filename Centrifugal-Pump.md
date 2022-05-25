@@ -1,5 +1,15 @@
 ## DESCRIPTION:
 Class to create object which represents a Centrifugal Pump. All the properties associated with a Centrifugal Pump used in the process industry to analyse the pump can be accessed as object property. 
+SAMPLE USE CASES:
+```
+from propylean.equipment.rotary import CentrifugalPump
+from propylean import properties as prop
+pump_1 = CentrifugalPump(tag="P1", efficiency=80, differential_pressure=(10,"bar"))
+print(pump_1)
+pump_1.inlet_pressure = prop.Pressure(5, "bar")
+print(pump_1.outlet_pressure)
+print(pump_1.power)
+```
         
 ## PARAMETERS:
 ### tag:
@@ -76,13 +86,3 @@ Description: Returns an object of type CentrifugalPump with all properties of
 Type:
 Description:
 ```        
-SAMPLE USE CASES:
-```
-from propylean.equipment.rotary import CentrifugalPump
-from propylean import properties as prop
-pump_1 = CentrifugalPump(tag="P1", efficiency=80, differential_pressure=(10,"bar"))
-print(pump_1)
-pump_1.inlet_pressure = prop.Pressure(5, "bar")
-print(pump_1.outlet_pressure)
-print(pump_1.power)
-```
