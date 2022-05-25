@@ -50,7 +50,7 @@ connect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=
 ```
 ## equp_obj.disconnect_stream()
 ```
-disconnect_stream(self, stream_object=None, direction=None, stream_tag=None, stream_type=None)
+disconnect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=None)
        DESCRIPTION:
            Class method to disconnect a stream object from equiment.
        
