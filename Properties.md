@@ -3,12 +3,15 @@ Properties in Propylean package is a helper class which define value and unit of
 All the available properties can be used as generalized by below example:
 ```
 from propylean import properties as prop
-some_property = prop._Property(Value, Unit)
+some_property = prop.SomeProperty(Value, Unit)
 print(some_property)
 # Change value of some_property
 some_property.value = some_other_value_as_float_or_int
 # Change unit of some_property
 some_property.unit = "some_other_unit_as_string"
+
+# Create Pressure property
+pump_inlet_pressure = prop.Pressure(10, "bar")
 ```
 ## Length        
 Supported units are:
