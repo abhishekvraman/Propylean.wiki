@@ -48,6 +48,7 @@ Supported objects that can be imported:
 
 ## Connect each objects
 Using `connect_stream()` method of each equipment or instrument object, connet them with a MaterialStream object to connect everythin together.
+For more details on the method, have a look at documentation page [Connect and Disconnect Equipment Object with Stream Object](https://github.com/abhishekvraman/Propylean/wiki/Connect-and-Disconnect-Equipment-Object-with-Stream-Object).
        
 ## Sample Models
 To help you get started, have a look at sample pump circuit model.
