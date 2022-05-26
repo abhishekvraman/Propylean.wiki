@@ -18,45 +18,61 @@ sour_gas.components = prop.Components(mol_fractions, type="mol")
 ```
 
 ### mol_flowrate
-T
+The molar flowrate of the material stream. This property cannot be set but is derived from masnn flowrate and molecular weight.
   
-vol_flowrate
-  
-Pc
+### vol_flowrate
+The volumetic flowrate of the material stream. This property cannot be set but is derived from masnn flowrate and density.  
+
+### Pc
+Critical pressure of the material stream. 
+
+### Psat
+Saturation pressure of the material stream.
+
+### Z_g
+The gas phase compressibility of the material stream.
+
+### Z_l
+The liquid phase compressibility of the material stream.
+
+### components
+The components of the mixture in the material stream. Can be mixture of various pure compunds in mol fraction, mass fraction or volume fraction. Set this property using propylean.properties.components class.
  
-Psat
+### d_viscosity
+The dynamic viscosity of the material stream in mixed phase.
+  
+### d_viscosity_g
+The dynamic viscosity of the material stream in gas phase.  
+
+### d_viscosity_l
+The dynamic viscosity of the material stream in liquid phase.
+
+### density
+The density of the material stream in mixed phase.
+
+### density_g
+The density of the material stream in gas phase.  
+
+### density_l
+The density of the material stream in liquid phase.
+
+### isentropic_exponent
+The isentropic exponent or the specific heat ratio (Cp/Cv) of the material stream.
+
+### mass_flowrate
+Mass flowrate of the material stream.
+
+### molecular_weight
+The molecular weight of the material stream.
+
+### phase
+The phase of the material stream. "l" for liguid, "g" for gas, "l/g" for mixed phase as per fluids package.
  
-Z_g
- 
-Z_l
- 
-components
- 
-d_viscosity
-  
-d_viscosity_g
-  
-d_viscosity_l
-  
-density
-  
-density_g
-  
-density_l
-  
-density_s
-  
-isentropic_exponent
-  
-mass_flowrate
-  
-molecular_weight
-  
-phase
-  
-pressure
-  
-temperature
-  
+### pressure
+The pressure of the material stream. It is recommended to set it to help derive other properties.
+
+### temperature
+The temperature of the material stream. It is recommended to set it to help derive other properties. 
+
 # EnergyStream
 Text to be added.
