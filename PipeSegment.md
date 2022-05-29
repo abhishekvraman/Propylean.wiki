@@ -26,6 +26,7 @@ ps_1.pressure_drop.df = pd.read_csv("condensate_pipe_data.csv")
 ```
 Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
 
+## Input Parameters and properties
 ```       
        PARAMETERS:
            ID:
