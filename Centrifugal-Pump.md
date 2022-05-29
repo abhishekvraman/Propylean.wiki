@@ -1,5 +1,5 @@
 ## DESCRIPTION:
-Class to create object which represents a Centrifugal Pump. All the properties associated with a Centrifugal Pump used in the process industry to analyse the pump can be accessed as object property. 
+Class to create object which represents a Centrifugal Pump. All the properties associated with a Centrifugal Pump used in the process industry to analyse a pump can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
