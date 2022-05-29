@@ -35,6 +35,14 @@ connect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=
                Type: str
                Acceptable values: 'm', 'mass', 'e', 'energy'
                Description: Type of stream user wants to connect.
+          
+           stream_governed:
+               Required: Not required but recommended to override default value.
+               Type: bool
+               Default values: True 
+               Description: Specifies if property is to be passed from stream to equipment and further to downstream material streams and equipments.
+                            If True, property like pressure, temperature and mass flowrate of stream is transfered equipment. 
+                            If False, property are transfered from equipment to stream.
        
        RETURN VALUE:
            Type: bool
@@ -45,7 +53,7 @@ connect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=
            Description: Error raised if arguments are wrong
        
        SAMPLE USE CASES:
-           >>> eq1.connect_stream(en1)
+           >>> eq1.connect_stream(en1, direction="in")
            >>> eq1.connect_stream(direction='out', stream_tag='Pump-outlet', stream_type='m')
 ```
 ## equp_obj.disconnect_stream()
