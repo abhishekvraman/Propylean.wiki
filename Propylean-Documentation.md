@@ -6,4 +6,6 @@
 
 [4. CentrifugalPump](https://github.com/abhishekvraman/Propylean/wiki/Centrifugal-Pump)
 
+[5. PipeSegment](https://github.com/abhishekvraman/Propylean/wiki/PipeSegment)
+
 [Connect and Disconnect Equipment Object with Stream Object](https://github.com/abhishekvraman/Propylean/wiki/Connect-and-Disconnect-Equipment-Object-with-Stream-Object)
