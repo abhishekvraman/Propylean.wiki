@@ -1,15 +1,17 @@
 ## DESCRIPTION:
 Class to create object which represents a Centrifugal Pump. All the properties associated with a Centrifugal Pump used in the process industry to analyse the pump can be accessed as object property. 
-SAMPLE USE CASES:
+
+## SAMPLE USE CASES:
 ```
+# Importing and setting basic properties.
 from propylean.equipment.rotary import CentrifugalPump
 from propylean import properties as prop
 pump_1 = CentrifugalPump(tag="P1", efficiency=80, differential_pressure=(10,"bar"))
 print(pump_1)
 pump_1.inlet_pressure = prop.Pressure(5, "bar")
 print(pump_1.outlet_pressure)
-print(pump_1.power)
 ```
+Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
         
 ## PARAMETERS:
 ### tag:
@@ -18,8 +20,9 @@ Required: No
 Type: str
 Acceptable values: Any string type
 Default value: None
-Description: Equipment tag the user wants to provide. If not provided, then tag is automatically generated
+Description: Equipment tag the user wants to provide. If not provided, tag is automatically generated.
 ```
+
 ### differential_pressure:
 ```
 Required: No
@@ -35,7 +38,8 @@ Required: No
 Type: int or float (recommended)
 Acceptable values: Non-negative integer [0-100]
 Default value: 100 or 1 (representing 100%)    
-Description: Efficiency of the equipment. If user provides value greater than 1, value provided is considered as percent. If value provided is between 0 and 1 (inclusive) value is considered as fraction.
+Description: Efficiency of the equipment. If user provides value greater than 1, value provided is considered as percent. 
+             If value provided is between 0 and 1 (inclusive) value is considered as fraction.
 ```
 ### performance_curve:
 ```     
@@ -45,8 +49,10 @@ Acceptable values: Non-negative integer in dataframe with flow and head values.
 Default value: pandas.DataFrame()    
 Description: Performance curve of the pump. 
              E.g. pd.DataFrame([{'flow':[2, 10, 30, 67], 'head':[45, 20, 10, 2]}])
-**NOTE: You can save the performance curve but no property of pump is derived. Deriviation differential pressure and other properties will be supported later.**
 ```
+**NOTE: You can save the performance curve but no property of pump is derived. Deriviation differential pressure and 
+other properties will be supported later.**
+
 ### min_flow:
 ```
 Required: No
@@ -91,8 +97,7 @@ Type: Temperature
 Description: Outlet temperature of the pump.
 ```
 
-### 
-inlet_mass_flowrate
+### inlet_mass_flowrate
 ```
 Type: MassFlowRate
 Description: Inlet temperature of the pump.
