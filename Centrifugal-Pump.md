@@ -20,14 +20,22 @@ Acceptable values: Any string type
 Default value: None
 Description: Equipment tag the user wants to provide. If not provided, then tag is automatically generated
 ```
+### differential_pressure:
+```
+Required: No
+Type: int or float or Pressure (recommended)
+Acceptable values: Non-negative integer [0-100]
+Default value: based on unit    
+Description: Efficiency of the equipment.
+```
             
 ### efficiency:
 ```
 Required: No
 Type: int or float (recommended)
 Acceptable values: Non-negative integer [0-100]
-Default value: based on unit    
-Description: Efficiency of the equipment.
+Default value: 100 or 1 (representing 100%)    
+Description: Efficiency of the equipment. If user provides value greater than 1, value provided is considered as percent. If value provided is between 0 and 1 (inclusive) value is considered as fraction.
 ```
 ### performance_curve:
 ```     
@@ -36,7 +44,8 @@ Type: pandas dataframe
 Acceptable values: Non-negative integer in dataframe with flow and head values.
 Default value: pandas.DataFrame()    
 Description: Performance curve of the pump. 
-             E.g. pd.DataFrame([{'flow':[2, 10, 30, 67], 'head':[45, 20, 10, 2]}]) 
+             E.g. pd.DataFrame([{'flow':[2, 10, 30, 67], 'head':[45, 20, 10, 2]}])
+**NOTE: You can save the performance curve but no property of pump is derived. Deriviation differential pressure and other properties will be supported later.**
 ```
 ### min_flow:
 ```
@@ -55,6 +64,46 @@ Default value: None
 Description: NPSHr of the pump
 ```        
 ## PROPERTIES:
+Properties can be accessed using the dot '.' operator. 
+For e.g. `centrifugal_pump.NPSHa`
+
+### suction_pressure/inlet_pressure
+```
+Type: Pressure
+Description: Suction pressure of the pump.
+```
+
+### discharge_pressure/outlet_pressure
+```
+Type: Pressure
+Description: Discharge pressure of the pump.
+```
+
+### inlet_temperature
+```
+Type: Temperature
+Description: Inlet temperature of the pump.
+```
+
+### outlet_temperature
+```
+Type: Temperature
+Description: Outlet temperature of the pump.
+```
+
+### 
+inlet_mass_flowrate
+```
+Type: MassFlowRate
+Description: Inlet temperature of the pump.
+```
+
+### outlet_mass_flowrate
+```
+Type: MassFlowRate
+Description: Outlet temperature of the pump.
+```
+
 ### NPSHa:
 ```
 Type: Length
