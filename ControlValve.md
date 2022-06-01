@@ -23,9 +23,9 @@ print(cv_1.outlet_pressure)
 import pandas as pd
 cv_1.pressure_drop.df = pd.read_csv("condensate_line_control_vale_data.csv")
 ```
-## Input Parameters and properties
 Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
 
+## Input Parameters and properties
 ```       
        PARAMETERS:
            pressure_drop:
