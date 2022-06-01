@@ -68,12 +68,7 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
             Type: Pressure
             Description: Pressure drop in the pipe segment/fitting.
          
-         fm
-            Type: float
-            Decription: fm of the control valve.
-                        NOTE: fm is automatically calculated and cannot be set.
-                              Connect FlowMeter with material stream with properties
-                              for calulations.
+        
 
        RETURN VALUE:
            Type: FlowMeter
