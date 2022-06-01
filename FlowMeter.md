@@ -21,7 +21,7 @@ print(fm_1.outlet_pressure)
 
 # Set series of data with property.
 import pandas as pd
-fm_1.pressure_drop.df = pd.read_csv("condensate_line_control_vale_data.csv")
+fm_1.pressure_drop.df = pd.read_csv("condensate_line_flow_meter_data.csv")
 ```
 ## Input Parameters and properties
 Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
