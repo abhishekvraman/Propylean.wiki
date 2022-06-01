@@ -157,7 +157,7 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
             Type: Pressure
             Description: Pressure drop in the pipe segment/fitting.
                          NOTE: Pressure drop is automatically calculated and cannot be set.
-                               Connect PipeSegment with material stream with propertied for calulations.
+                               Connect PipeSegment with material stream with properties for calulations.
 
        RETURN VALUE:
            Type: PipeSegment

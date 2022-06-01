@@ -9,7 +9,7 @@ You can import each object independently and start your analysis using input and
 For example, if you wish to analyze AirCooler, import propylean classes like below:
 ```
 # Import required modules.
-from propylean.exchanger import AirCooler
+from propylean.exchangers import AirCooler
 from propylean import properties as prop
 import pandas as pd
 

@@ -1,5 +1,5 @@
 ## DESCRIPTION:
-Class to create object which represents a pipe or pipe fittings or a full series of segments. All the properties associated with a piping used in the process industry to analyse can be accessed as object property. 
+Class to create object which represents a control valve. All the properties associated with a control valve used in the process industry to analyse can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
@@ -67,11 +67,16 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
          pressure_drop
             Type: Pressure
             Description: Pressure drop in the pipe segment/fitting.
-                         NOTE: Pressure drop is automatically calculated and cannot be set.
-                               Connect PipeSegment with material stream with propertied for calulations.
+         
+         Cv
+            Type: float
+            Decription: Cv of the control valve.
+                        NOTE: Cv is automatically calculated and cannot be set.
+                              Connect ControlValve with material stream with properties
+                              for calulations.
 
        RETURN VALUE:
            Type: ControlValve
            Description: Returns an object of type ControlValve with all properties of
-                        a control valve used in process industry piping.
+                        a control valve used in process industry.
  
