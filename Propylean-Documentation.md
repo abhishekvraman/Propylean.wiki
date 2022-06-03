@@ -8,4 +8,6 @@
 
 [5. PipeSegment](https://github.com/abhishekvraman/Propylean/wiki/PipeSegment)
 
+[6. Cnetrifugal Compressor](https://github.com/abhishekvraman/Propylean/wiki/Centrifugal-Compressor)
+
 [Connect and Disconnect Equipment Object with Stream Object](https://github.com/abhishekvraman/Propylean/wiki/Connect-and-Disconnect-Equipment-Object-with-Stream-Object)
