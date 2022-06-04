@@ -34,7 +34,7 @@ EH_1.temperature_change.df = pd.read_csv("feed_water_heater_temperature_change.c
                Default value: None
                Description: Pressure drop accross the ElectricHeater.
             
-           temperature_change/temperature_decrease:
+           temperature_change/temperature_increase:
                Required: No
                Type: int or float or property.Temperature(recommended)
                Acceptable values: Non-negative values
