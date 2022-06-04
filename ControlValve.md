@@ -40,33 +40,33 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
           Properties can be accessed using the dot '.' operator. 
           For e.g. `feed_inlet_valve.inlet_pressure`
 
-          suction_pressure/inlet_pressure
+          inlet_pressure
              Type: Pressure
-             Description: Suction pressure of the pump.
+             Description: Inlet pressure of the ControlValve.
 
-          discharge_pressure/outlet_pressure
+          outlet_pressure
             Type: Pressure
-            Description: Discharge pressure of the pump.
+            Description: Outlet pressure of the ControlValve.
 
          inlet_temperature
             Type: Temperature
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the ControlValve.
 
          outlet_temperature
             Type: Temperature
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the ControlValve.
 
          inlet_mass_flowrate
             Type: MassFlowRate
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the ControlValve.
       
          outlet_mass_flowrate
             Type: MassFlowRate
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the ControlValve.
          
          pressure_drop
             Type: Pressure
-            Description: Pressure drop in the pipe segment/fitting.
+            Description: Pressure drop in the ControlValve.
          
          Cv
             Type: float

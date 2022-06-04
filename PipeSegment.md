@@ -24,7 +24,7 @@ print(ps_1.pressure_drop)
 import pandas as pd
 ps_1.pressure_drop.df = pd.read_csv("condensate_pipe_data.csv")
 ```
-Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
+Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/PipeSegment_circuit.ipynb)
 
 ## Input Parameters and properties
 ```       
@@ -131,27 +131,27 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
 
           suction_pressure/inlet_pressure
              Type: Pressure
-             Description: Suction pressure of the pump.
+             Description: Suction pressure of the PipeSegment.
 
           discharge_pressure/outlet_pressure
             Type: Pressure
-            Description: Discharge pressure of the pump.
+            Description: Discharge pressure of the PipeSegment.
 
          inlet_temperature
             Type: Temperature
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the PipeSegment.
 
          outlet_temperature
             Type: Temperature
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the PipeSegment.
 
          inlet_mass_flowrate
             Type: MassFlowRate
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the PipeSegment.
       
          outlet_mass_flowrate
             Type: MassFlowRate
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the PipeSegment.
          
          pressure_drop
             Type: Pressure

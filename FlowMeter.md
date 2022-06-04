@@ -23,7 +23,7 @@ print(fm_1.outlet_pressure)
 import pandas as pd
 fm_1.pressure_drop.df = pd.read_csv("condensate_line_flow_meter_data.csv")
 ```
-Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
+Have a look at [sample FlowMeter circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/FlowMeter_circuit.ipynb)
 
 ## Input Parameters and properties
 ```       
@@ -33,36 +33,36 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
                Type: int or float or property.Pressure(recommended)
                Acceptable values: Non-negative values
                Default value: None
-               Description: Pressure drop accross the control valve.
+               Description: Pressure drop accross the FlowMeter.
        
       
        PROPERTIES:
           Properties can be accessed using the dot '.' operator. 
-          For e.g. `feed_inlet_valve.inlet_pressure`
+          For e.g. `condensate_line_flow_meter.inlet_pressure`
 
-          suction_pressure/inlet_pressure
+          inlet_pressure
              Type: Pressure
-             Description: Suction pressure of the pump.
+             Description: Suction pressure of the FlowMeter.
 
           discharge_pressure/outlet_pressure
             Type: Pressure
-            Description: Discharge pressure of the pump.
+            Description: Discharge pressure of the FlowMeter.
 
          inlet_temperature
             Type: Temperature
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the FlowMeter.
 
          outlet_temperature
             Type: Temperature
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the FlowMeter.
 
          inlet_mass_flowrate
             Type: MassFlowRate
-            Description: Inlet temperature of the pump.
+            Description: Inlet temperature of the FlowMeter.
       
          outlet_mass_flowrate
             Type: MassFlowRate
-            Description: Outlet temperature of the pump.
+            Description: Outlet temperature of the FlowMeter.
          
          pressure_drop
             Type: Pressure
