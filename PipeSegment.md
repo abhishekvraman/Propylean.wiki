@@ -17,7 +17,7 @@ condensate = MaterialStream(tag="condensate")
 condensate.components = prop.Components(fractions={"water": 1}, type="mass")
 ps_1.connect_stream(condensate, "in", stream_governed=False) 
 
-# Get pressure drop
+# Get pressure drop.
 print(ps_1.pressure_drop)
 
 # Set series of data with property
