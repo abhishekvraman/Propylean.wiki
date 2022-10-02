@@ -5,6 +5,8 @@ Class to create object which represents a control valve. All the properties asso
 ```
 # Importing and setting basic properties.
 from propylean.instruments.control import ControlValve
+# or
+from propylean import ControlValve
 from propylean import properties as prop
 cv_1 = ControlValve(tag="cv_1", pressure_drop=prop.Pressure(2, "bar"))
 print(cv_1)
@@ -12,16 +14,16 @@ cv_1.inlet_pressure = prop.Pressure(5, "bar")
 
 # Connecting with MaterialStream.
 from propylean.streams import MaterialStream
-condensate = MaterialStream(tag="condensate")
-condensate.components = prop.Components(fractions={"water": 1}, type="mass")
-cv_1.connect_stream(condensate, "in", stream_governed=False) 
+bullet_outlet = MaterialStream(tag="propane_bullet_outlet")
+bullet_outlet.components = prop.Components(fractions={"propane": 1}, type="mass")
+cv_1.connect_stream(bullet_outlet, "in", stream_governed=False) 
 
 # Get pressure drop.
 print(cv_1.outlet_pressure)
 
 # Set series of data with property.
 import pandas as pd
-cv_1.pressure_drop.df = pd.read_csv("condensate_line_control_vale_data.csv")
+cv_1.pressure_drop.time_series = pd.read_csv("bullet_outlet_line_control_vale_data.csv")
 ```
 Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/pump_circuit.ipynb)
 
@@ -31,7 +33,7 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
            pressure_drop:
                Required: No
                Type: int or float or property.Pressure(recommended)
-               Acceptable values: Non-negative values
+               Acceptable values: Any. Negative value means increase in pressure. 
                Default value: None
                Description: Pressure drop accross the control valve.
        

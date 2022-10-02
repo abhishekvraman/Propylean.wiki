@@ -1,10 +1,12 @@
 ## DESCRIPTION:
-Class to create object which represents a vertical storage in high pressure rage with various head type. All the properties associated with a vertical vessel used in the process industry to analyse can be accessed as object property. 
+Class to create object which represents a Tank in low pressure rage. All the properties associated with a Tank used in the process industry to analyse can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
 # Importing and setting basic properties.
 from propylean.equipment.storage import Tank
+# or
+from propylean import Tank
 from propylean import properties as prop
 LNG_Tank = Tank(tag="LNG_Tank", ID=prop.Length(4, "m"),
                        length=(10, "m"), is_blanketed=True)
@@ -32,7 +34,7 @@ print(LNG_Tank.get_inventory("mass"))
 
 # Set series of data with property
 import pandas as pd
-LNG_Tank.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")["temperature"]
+LNG_Tank.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")[["time", "temperature"]]
 ```
 Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propylean/blob/main/Models/LPG_Tank_analysis.ipynb)
 
@@ -90,8 +92,8 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Description: Specifies if the vessel is blanketed or not.
             
         RETURN VALUE:
-            Type: _Vessels
-            Description: object with all _EquipmentOneInletOutlet and other vessel related properties.
+            Type: Tank
+            Description: object of Tank with related properties.
         
         PROPERTIES:
             operating_pressure:

@@ -9,6 +9,8 @@ MaterialStream is a class which is used to define a material fluid flowing throu
 User can set or get the properties of below described properties as demonstrated as follows:
 ```
 from propylean.streams import MaterialStream
+# or
+from propylean import MaterialStream
 from propylean import properties as prop
 sour_gas = MaterialStream(tag="sour_gas_from_fields")
 sour_gas.temperature =  prop.Temperature(25, "C)
@@ -75,4 +77,18 @@ The pressure of the material stream. It is recommended to set it to help derive 
 The temperature of the material stream. It is recommended to set it to help derive other properties. 
 
 # EnergyStream
-Text to be added.
+EnergyStream is a class which is used to define flow of energy(power) through equipments in a process plant.
+
+## Properties
+User can set energy flow property which is also similar to Power in properties submodule.
+```
+from propylean.streams import EnergyStream
+# or
+from propylean import EnergyStream
+heating = EnergyStream(tag="stream heating")
+heating.amount =  prop.Power(25, "C")
+```
+
+### amount
+Power or energy flowrate of the stream.
+

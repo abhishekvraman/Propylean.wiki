@@ -1,38 +1,38 @@
 ## DESCRIPTION:
-Class to create object which represents a vertical storage in high pressure rage with various head type. All the properties associated with a vertical vessel used in the process industry to analyse can be accessed as object property. 
+Class to create object which represents a Sphere in high pressure rage with various head type. All the properties associated with a Sphere used in the process industry to analyse can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
 # Importing and setting basic properties.
 from propylean.equipment.storage import Tank
 from propylean import properties as prop
-LNG_Tank = Tank(tag="LNG_Tank", ID=prop.Length(4, "m"),
-                       length=(10, "m"), is_blanketed=True)
-print(LNG_Tank)
-LNG_Tank.operating_pressure = prop.Pressure(5, "bar")
+LPG_sphere = Sphere(tag="LPG_Sphere", ID=prop.Length(4, "m"),
+                       is_blanketed=True)
+print(LPG_sphere)
+LPG_sphere.operating_pressure = prop.Pressure(5, "bar")
 
 #Set liquid level settings.
-LNG_Tank.main_fluid = "gas"
-LNG_Tank.LLLL = (0.5, "m")
-LNG_Tank.LLL = (0.8, "m")
-LNG_Tank.NLL = (1.5, "m")
-LNG_Tank.HLL = (2, "m")
-LNG_Tank.HHLL = (3, "m")
-LNG_Tank.liquid_level = (1.8, "m")
+LPG_sphere.main_fluid = "gas"
+LPG_sphere.LLLL = (0.5, "m")
+LPG_sphere.LLL = (0.8, "m")
+LPG_sphere.NLL = (1.5, "m")
+LPG_sphere.HLL = (2, "m")
+LPG_sphere.HHLL = (3, "m")
+LPG_sphere.liquid_level = (1.8, "m")
 
 # Connecting with MaterialStream
 from propylean.streams import MaterialStream
 vessel_inlet = MaterialStream(tag="vessel_inlet")
 vessel_inlet.components = prop.Components(fractions={"LNG": 1}, type="mass")
-LNG_Tank.connect_stream(vessel_inlet, "in", stream_governed=False) 
+LPG_sphere.connect_stream(vessel_inlet, "in", stream_governed=False) 
 
 # Get volume and invetory.
-print(LNG_Tank.vessel_volume)
-print(LNG_Tank.get_inventory("mass"))
+print(LPG_sphere.vessel_volume)
+print(LPG_sphere.get_inventory("mass"))
 
 # Set series of data with property
 import pandas as pd
-LNG_Tank.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")["temperature"]
+LPG_sphere.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")["temperature"]
 ```
 Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propylean/blob/main/Models/LPG_Tank_analysis.ipynb)
 
@@ -60,12 +60,6 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Default value: 0 m    
                 Description: thickness of the vessel.
             
-            length:
-                Required: No
-                Type: int or float or Length(recommended)
-                Acceptable values: Non-negative integer
-                Default value: 0 m   
-                Description: tan-line length of the vessel.
             
             LLL, LLLL, HLL, NLL and HHLL:
                 Required: No
@@ -74,7 +68,6 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Default value: 0 m    
                 Description: Low Liquid Level(LLL), Low-Low Liquid Level(LLLL), High Liquid Level(HLL),
                              Normal Liquid Level(NLL), and High-high Liquid Level.
-            
             
             main_fluid:
                 Required: No
@@ -90,8 +83,8 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Description: Specifies if the vessel is blanketed or not.
             
         RETURN VALUE:
-            Type: _Vessels
-            Description: object with all _EquipmentOneInletOutlet and other vessel related properties.
+            Type: Sphere
+            Description: object with Sphere and related properties.
         
         PROPERTIES:
             operating_pressure:
@@ -114,7 +107,7 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Type: int or float or Volume(recommended)   
                 Acceptable values: Any
                 Default value: 0 m^3 
-                Description:Total volumetric space of the vessel including heads.
+                Description:Total volumetric space of the vessel.
             
             liquid_level:
                 Type: int or float or Length(recommended)
@@ -145,6 +138,6 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
 
        RETURN VALUE:
            Type: Tank
-           Description: Returns an object of type Tank with all properties of
+           Description: Returns an object of type Sphere with all properties of
                         a Sphere used in process industry.
  

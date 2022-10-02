@@ -5,8 +5,10 @@ Class to create object which represents a Flow meter. All the properties associa
 ```
 # Importing and setting basic properties.
 from propylean.instruments.measurement import FlowMeter
+# or 
+from propylean import FlowMeter
 from propylean import properties as prop
-fm_1 = FlowMeter(tag="fm_1", pressure_drop=prop.Pressure(2, "bar"))
+fm_1 = FlowMeter(tag="fm_1", pressure_drop=prop.Pressure(0.02, "bar"))
 print(fm_1)
 fm_1.inlet_pressure = prop.Pressure(5, "bar")
 
@@ -23,7 +25,7 @@ print(fm_1.outlet_pressure)
 import pandas as pd
 fm_1.pressure_drop.df = pd.read_csv("condensate_line_flow_meter_data.csv")
 ```
-Have a look at [sample FlowMeter circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/FlowMeter_circuit.ipynb)
+Have a look at [sample circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/FlowMeter_circuit.ipynb)
 
 ## Input Parameters and properties
 ```       

@@ -1,5 +1,5 @@
 # Introduction
-Properties in Propylean package is a helper class which define value and unit of physical of chemical property. As many properties are assiciated with unit and unit can be of any system, Propylean allow users to use any available unit. We recommend to use SI system for better results.
+Properties in Propylean package is a helper class which define value and unit of physical and chemical property. As many properties are assiciated with unit and unit can be of any system, Propylean allow users to use any available unit. We recommend to use SI system for better results.
 All the available properties can be used as generalized by below example:
 ```
 from propylean import properties as prop

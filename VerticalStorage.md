@@ -5,6 +5,9 @@ Class to create object which represents a vertical storage in high pressure rage
 ```
 # Importing and setting basic properties.
 from propylean.equipment.storage import VerticalStorage
+# or
+from propylean import VerticalStorage
+
 from propylean import properties as prop
 vs_1 = VerticalStorage(tag="vs_1", ID=prop.Length(4, "m"),
                        length=(10, "m"), is_blanketed=True)
@@ -32,7 +35,7 @@ print(vs_1.get_inventory("mass"))
 
 # Set series of data with property
 import pandas as pd
-vs_1.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")["temperature"]
+vs_1.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")[["time", "temperature"]]
 ```
 Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propylean/blob/main/Models/LPG_bullet_analysis.ipynb)
 
@@ -96,8 +99,8 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Description: Specifies if the vessel is blanketed or not.
             
         RETURN VALUE:
-            Type: _Vessels
-            Description: object with all _EquipmentOneInletOutlet and other vessel related properties.
+            Type: VerticalStorage
+            Description: object of VerticalStorage.
         
         PROPERTIES:
             operating_pressure:

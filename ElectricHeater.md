@@ -1,10 +1,12 @@
 ## DESCRIPTION:
-Class to create object which represents an Air Cooler. All the properties associated with an Air Cooler used in the process industry to analyse can be accessed as object property. 
+Class to create object which represents an Electric Heater. All the properties associated with an Electric Heater used in the process industry to analyse can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
 # Importing and setting basic properties.
 from propylean.instruments.exchangers import ElectricHeater
+# or
+from propylean import ElectricHeater 
 from propylean import properties as prop
 EH_1 = ElectricHeater(tag="AC-101", temperature_change=prop.Temperature(40, "C"))
 print(EH_1)
@@ -12,6 +14,8 @@ EH_1.inlet_temperature = prop.Temperature(100, "C")
 
 # Connecting with MaterialStream.
 from propylean.streams import MaterialStream
+# or 
+from propylean import MaterialStream
 feed_water = MaterialStream(tag="feed_water")
 feed_water.components = prop.Components(fractions={"water": 1}, type="mass")
 EH_1.connect_stream(feed_water, "in", stream_governed=False) 
@@ -21,7 +25,7 @@ print(EH_1.outlet_temperature)
 
 # Set series of data with property.
 import pandas as pd
-EH_1.temperature_change.df = pd.read_csv("feed_water_heater_temperature_change.csv")
+EH_1.temperature_change.time_series = pd.read_csv("feed_water_heater_temperature_change.csv")
 ```
 
 ## Input Parameters and properties
@@ -30,7 +34,7 @@ EH_1.temperature_change.df = pd.read_csv("feed_water_heater_temperature_change.c
            pressure_drop:
                Required: No
                Type: int or float or property.Pressure(recommended)
-               Acceptable values: Non-negative values
+               Acceptable values: Any. Negative value indicates pressure increase.
                Default value: None
                Description: Pressure drop accross the ElectricHeater.
             
@@ -39,7 +43,7 @@ EH_1.temperature_change.df = pd.read_csv("feed_water_heater_temperature_change.c
                Type: int or float or property.Temperature(recommended)
                Acceptable values: Non-negative values
                Default value: None
-               Description: Temperature change accross the ElectricHeater.
+               Description: Temperature change/increase accross the ElectricHeater.
            
            power/energy_in:
                Required: No

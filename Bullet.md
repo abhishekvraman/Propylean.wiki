@@ -1,10 +1,12 @@
 ## DESCRIPTION:
-Class to create object which represents a Bullet (Horizontal vessel) in high pressure rage with various head type. All the properties associated with a vertical vessel used in the process industry to analyse can be accessed as object property. 
+Class to create object which represents a Bullet (Horizontal vessel) in high pressure rage with various head types. All the properties associated with a bullet storage used in the process industry to analyse can be accessed as object property. 
 
 ## SAMPLE USE CASES:
 ```
 # Importing and setting basic properties.
 from propylean.equipment.storage import Bullet
+# or
+from propylean import Bullet
 from propylean import properties as prop
 propane_bullet = Bullet(tag="propane_bullet", ID=prop.Length(4, "m"),
                        length=(10, "m"), is_blanketed=True)
@@ -12,7 +14,7 @@ print(propane_bullet)
 propane_bullet.operating_pressure = prop.Pressure(5, "bar")
 
 #Set liquid level settings.
-propane_bullet.main_fluid = "gas"
+propane_bullet.main_fluid = "liquid"
 propane_bullet.LLLL = (0.5, "m")
 propane_bullet.LLL = (0.8, "m")
 propane_bullet.NLL = (1.5, "m")
@@ -22,17 +24,19 @@ propane_bullet.liquid_level = (1.8, "m")
 
 # Connecting with MaterialStream
 from propylean.streams import MaterialStream
+# or 
+from propylean import MaterialStream
 vessel_inlet = MaterialStream(tag="vessel_inlet")
 vessel_inlet.components = prop.Components(fractions={"propane": 1}, type="mass")
 propane_bullet.connect_stream(vessel_inlet, "in", stream_governed=False) 
 
-# Get volume and invetory.
+# Get vessel volume and liquid invetory.
 print(propane_bullet.vessel_volume)
 print(propane_bullet.get_inventory("mass"))
 
 # Set series of data with property
 import pandas as pd
-propane_bullet.operating_temperature.df = pd.read_csv("vessel_inlet_pipe_data.csv")["temperature"]
+propane_bullet.operating_temperature.time_series = pd.read_csv("vessel_inlet_pipe_data.csv")[["time", "temperature"]]]
 ```
 Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propylean/blob/main/Models/LPG_bullet_analysis.ipynb)
 
@@ -96,8 +100,8 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
                 Description: Specifies if the vessel is blanketed or not.
             
         RETURN VALUE:
-            Type: _Vessels
-            Description: object with all _EquipmentOneInletOutlet and other vessel related properties.
+            Type: Bullet
+            Description: Object with all Bullet and other related properties.
         
         PROPERTIES:
             operating_pressure:
@@ -131,19 +135,20 @@ Have a look at [sample vessel analysis.](https://github.com/abhishekvraman/Propy
             METHODS:
             get_inventory(type="volume")
             DESCRIPTION:
-                Function to get the inventory in the vessel.
+                Function to get the fluid inventory in the vessel.
         
             PARAMETERS:
                 type:
                     Type: String
-                    Acceptable values: "volume" or "mass
+                    Acceptable values: "volume" or "mass"
                     Default value: "volume"  
                     Description: The type of inventory to be calculated.
                                  "volume" calculates volumetic inventroy and
                                  "mass" calculates mass inventory of corresponding
                                  volumetic inventory based on density of liquid.
-                                 Property main_fluid should be set for vessesl 
-                                 containging liquid.
+                                 Property main_fluid should be set for vessel 
+                                 to use this method. Density data is needed for mass
+                                 inventory.
         
         ERROR RAISED:
             Type:

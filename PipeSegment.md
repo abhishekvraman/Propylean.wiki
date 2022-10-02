@@ -5,6 +5,8 @@ Class to create object which represents a pipe or pipe fittings or a full series
 ```
 # Importing and setting basic properties.
 from propylean.equipment.static import PipeSegment
+# or
+from propylean import PipeSegment
 from propylean import properties as prop
 ps_1 = PipeSegment(tag="ps_1", ID=prop.Length(10, "inch"), length=(10, "m"))
 print(ps_1)
@@ -22,7 +24,7 @@ print(ps_1.pressure_drop)
 
 # Set series of data with property
 import pandas as pd
-ps_1.pressure_drop.df = pd.read_csv("condensate_pipe_data.csv")
+ps_1.pressure_drop.time_series = pd.read_csv("condensate_pipe_data.csv")
 ```
 Have a look at [sample pump circuit calculations.](https://github.com/abhishekvraman/Propylean/blob/main/Models/PipeSegment_circuit.ipynb)
 
@@ -129,13 +131,13 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
           Properties can be accessed using the dot '.' operator. 
           For e.g. `feed_inlet_line.inlet_pressure`
 
-          suction_pressure/inlet_pressure
+          inlet_pressure
              Type: Pressure
-             Description: Suction pressure of the PipeSegment.
+             Description: Inlet pressure of the PipeSegment.
 
-          discharge_pressure/outlet_pressure
+          outlet_pressure
             Type: Pressure
-            Description: Discharge pressure of the PipeSegment.
+            Description: Outlet pressure of the PipeSegment.
 
          inlet_temperature
             Type: Temperature
@@ -147,11 +149,11 @@ Have a look at [sample pump circuit calculations.](https://github.com/abhishekvr
 
          inlet_mass_flowrate
             Type: MassFlowRate
-            Description: Inlet temperature of the PipeSegment.
+            Description: Inlet mass flowrate of the PipeSegment.
       
          outlet_mass_flowrate
             Type: MassFlowRate
-            Description: Outlet temperature of the PipeSegment.
+            Description: Outlet mass flowrate of the PipeSegment.
          
          pressure_drop
             Type: Pressure

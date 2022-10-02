@@ -1,5 +1,5 @@
 # Introduction
-Every equipment class supports two methods to connect Streams with the equipment. Both MaterialStream and EnergyStream objects can be connected to equipment inlet and outlet. By connecting the an equipment with  Stream object, you can transfer physical propery data in the stream object to downstreamequipments as well as make the propery available for the equipment to use.
+Every equipment class supports two methods to connect streams objects with the equipment objects. Both MaterialStream and EnergyStream objects can be connected to any equipment inlet and outlet. By connecting the an equipment with Stream object, you can transfer physical property data in the stream object to downstream equipments as well as make the property available for the equipment to use.
 
 ## equp_obj.connect_stream() 
 
@@ -17,7 +17,7 @@ connect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=
                Description: Stream object user wants to connect the equipment with.
            
            direction:
-               Required: Yes for material stream. For energy stream not needed
+               Required: Yes for material stream. For energy stream, may needed or not based on equipment type.
                Type: str
                Acceptable values: 'in', 'out', 'inlet' or 'outlet'
                Default value: None
@@ -46,11 +46,11 @@ connect_stream(stream_object=None, direction=None, stream_tag=None, stream_type=
        
        RETURN VALUE:
            Type: bool
-           Description: True is returned if connection is successful else False
+           Description: True is returned if connection is successful else False.
        
        ERROR RAISED:
            Type: General
-           Description: Error raised if arguments are wrong
+           Description: Error raised if arguments are wrong.
        
        SAMPLE USE CASES:
            >>> eq1.connect_stream(en1, direction="in")
