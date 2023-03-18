@@ -13,6 +13,25 @@ some_property.unit = "some_other_unit_as_string"
 # Create Pressure property
 pump_inlet_pressure = prop.Pressure(10, "bar")
 ```
+All properties have following members that can be assigned in the constructor or as class property.
+
+## value
+Integer of float value taken by the property.
+
+## min_val
+Minimum integer of float value taken by the property.
+
+## max_val
+Maximum integer of float value taken by the property.
+
+## unit
+Unit taken by the property. Dimensionless properties do not support unit.
+Type: string
+
+## time_series
+Time series value associated with the property for analysis.
+Type: Pandas Series, Pandas DataFrame, or dict
+
 ## Length        
 Supported units are:
 1. m for meters
@@ -150,5 +169,22 @@ Supported units are:
 3. /hour for cycle per hour
 
 ## Components
-fractions
-type
+Components of a mixture of material.
+fractions:
+    The fractional quantity a chemical component has in the mixture.
+    To be specified as dictionary where key is the component in string 
+    and value is fraction of that component in float.
+    Type: Dictionary
+type:
+    The type of fractional quantity in "fractions". Types include "mass", "volumne" and "molar".
+
+## Dimensionless
+Dimensionless property which has no unit associated.
+name:
+    Name of the dimensionless property.
+    For e.g. "Reynolds Number"
+
+## Efficiency
+Efficiency as a fractional value without dimension.
+
+
